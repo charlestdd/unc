@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNC Official Government Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>UNITED NATIONS OF CROWEN</span>
+    <span>STATUS: ACTIVE | SECURE</span>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="logo">UNC</div>
+      <div class="brand-text">
+        <h1>UNC GOV DIRECTORY</h1>
+        <p>United Nations Of Crowen</p>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('services')">E-Services</button>
+      <button class="nav-btn" onclick="switchTab('ministers')">Ministries & Departments</button>
+      <button class="nav-btn" onclick="switchTab('cities')">Cities & Regions</button>
+      <button class="nav-btn" onclick="switchTab('immigration')">Immigration & Visas</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>UNC OGov Portal</h2>
+    <p>Access e-services, federal documents, and check registrations.</p>
+    <div class="search-box">
+      <input type="text" id="globalSearch" placeholder="Search departments, forms, or registries..." onkeyup="filterCards()">
+      <button onclick="filterCards()">Search</button>
+    </div>
+  </section>
+
+  <main>
+
+    <div id="services" class="tab-content active">
+      <h2>E-Services</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Citizen Identification</h3>
+            <p>Renew, apply, or check status on your UNC National Citizen Identification ahead of the 2027 transition.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Customs Service', 'In order to have a valid permit and the authorization to step into UNC territory, any person must obtain a Valid Pass to enter. If caught without an official permit, one may be prosecuted under the Act of Immigration And Border Enforcement or the International Act of Illegal Immigration.')">Access Portal</button>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Corporate Registry & Tax</h3>
+            <p>Register new corporate entities, file corporate declarations, and request official financial audits.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Corporate Registry', 'Corporate registration portal active. Commercial license applications process in 3-5 business days.')">Access Portal</button>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Real Estate & Property Licensing</h3>
+            <p>Manage property titles, view regional land registry data, and pay municipal property tariffs.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Property Licensing', 'Property records are synced with regional municipal databases. Real estate filings updated daily.')">Access Portal</button>
+        </div>
+      </div>
+      
+
+      <h2 style="margin-top: 40px;">Recent Federal Requests</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Department</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#UNC-90421</td>
+              <td>Ministry of Infrastructure</td>
+              <td>Commercial Development Permit</td>
+              <td><span class="badge badge-active">Approved</span></td>
+            </tr>
+            <tr>
+              <td>#UNC-88310</td>
+              <td>Department of Immigration</td>
+              <td>Tier-1 Residency Renewal</td>
+              <td><span class="badge badge-pending">In Review</span></td>
+            </tr>
+            <tr>
+              <td>#UNC-87102</td>
+              <td>UNC Central Registry</td>
+              <td>Corporate Name Reservation</td>
+              <td><span class="badge badge-active">Approved</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="ministers" class="tab-content">
+      <h2>Ministers & Cabinet Officials</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Ministry of Commerce & Finance</h3>
+            <p>Overseeing central economic policy, corporate oversight, and international financial agreements.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Commerce & Finance', 'Public briefings published every Friday at 0900 UNC Central Time.')">View Ministry</button>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Department of Technology & Infrastructure</h3>
+            <p>Managing public communications grid, data centers, and digital service infrastructure.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Technology & Infrastructure', 'Direct inquiries routed via Klaus Tech & Electronics server networks.')">View Ministry</button>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Ministry of Internal Security</h3>
+            <p>Enforcing federal regulations, municipal safety protocols, and civil law integrity.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Internal Security', 'Security clearance verification requests require Level-2 authorization.')">View Ministry</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cities" class="tab-content">
+      <h2>UNC Territories & Municipalities</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>Godfall City</h3>
+            <p>The primary financial and cultural hub of UNC. Seat of high-tech developments and corporate headquarters.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Godfall City', 'Godfall Municipal Services: Active. Public transit and district power operating at 100% capacity.')">City Portal</button>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Arkwright District</h3>
+            <p>Historic district known for world-class educational institutions and research facilities.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Arkwright District', 'Arkwright District Office: Managing academic grants and municipal permits.')">City Portal</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="immigration" class="tab-content">
+      <h2>Immigration & Visa Portal</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>International Tourist & Visitor Visa</h3>
+            <p>Short-term entry permits for citizens of Benko, Emeraz, Cazielet, Saguko, and affiliated states.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Visitor Visa', 'Standard processing time: 48 hours. Electronic entry authorization attached to passport.')">Apply Now</button>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Investor & High Net Worth Residency</h3>
+            <p>Accelerated residency program for qualified international investors and corporate executives.</p>
+          </div>
+          <button class="card-btn" onclick="openModal('Investor Residency', 'Minimum investment threshold required. Direct clearance handled via Central Treasury.')">Apply Now</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3 id="modalTitle" style="color: var(--unc-red); margin-bottom: 10px;">Modal Title</h3>
+      <p id="modalBody" style="color: var(--text-light); font-size: 0.95rem; line-height: 1.5;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 United Nations Central Government. Managed under license by <span>Klaus Technology & Entertainment</span>.</p>
+    <p style="margin-top: 5px; color: #555;">All rights reserved. Secure terminal connection.</p>
+  </footer>
+
+  <script>
+    function switchTab(tabId) {
+      const tabs = document.querySelectorAll('.tab-content');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    function openModal(title, text) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerText = text;
+      document.getElementById('infoModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').style.display = 'none';
+    }
+
+    function filterCards() {
+      const query = document.getElementById('globalSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        const desc = card.querySelector('p').innerText.toLowerCase();
+        
+        if (title.includes(query) || desc.includes(query)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('infoModal');
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
